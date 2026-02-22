@@ -1,0 +1,9 @@
+{
+  "name": "the-future-of-success",
+  "version": "1.0.0",
+  "description": "Career development and community platform",
+  "scripts": {
+    "start": "npx serve -l 8080",
+    "dev": "npx serve -l 8080"
+  }
+}

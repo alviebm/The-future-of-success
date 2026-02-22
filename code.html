@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>The Future of Success | Career Development Platform</title>
+    
+    <!-- Libraries -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/history@5/umd/history.development.js"></script>
+    <script src="https://unpkg.com/react-router@6.3.0/umd/react-router.development.js"></script>
+    <script src="https://unpkg.com/react-router-dom@6.3.0/umd/react-router-dom.development.js"></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#cde1fe",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#0f1723",
+                        "pastel-pink": "#fce4ec",
+                        "pastel-blue": "#e3f2fd",
+                        "pastel-cream": "#fff9f0",
+                        "pastel-gray": "#f0f2f5",
+                        "cream": "#fffbeb",
+                        "pink-soft": "#ffe4e6",
+                        "warm-cream": "#fdf8f1",
+                        "light-gray": "#f5f5f5",
+                        "deep-charcoal": "#1a1a1a",
+                        "donor-gray": "#f0f2f5",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"],
+                        "sans": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Lexend', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .glass-effect { background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.2); }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100">
+    <div id="root">
+        <p style="padding: 2rem; font-family: Lexend, sans-serif; color: #334155;">Loading...</p>
+    </div>
+    <noscript>
+        <p style="padding: 2rem;">This app needs JavaScript. Please enable it and reload.</p>
+    </noscript>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { createRoot } = ReactDOM;
+        const { MemoryRouter, Routes, Route, Link, useNavigate, useLocation } = ReactRouterDOM;
+
+        // --- Common Components ---
+
+        const NavLink = ({ to, children }) => {
+            const location = useLocation();
+            const active = location.pathname === to;
+            return (
+                <Link class={"text-sm font-medium transition-colors " + (active ? "text-primary font-semibold" : "hover:text-primary")} to={to}>{children}</Link>
+            );
+        };
+
+        const Navbar = () => (
+            <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200 dark:bg-background-dark/80 dark:border-slate-800">
+                <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+                    <Link to="/" class="flex items-center gap-3">
+                        <div class="bg-primary p-2 rounded-lg">
+                            <span class="material-symbols-outlined text-slate-900">auto_awesome</span>
+                        </div>
+                        <span class="text-xl font-bold tracking-tight">The Future of Success</span>
+                    </Link>
+                    <div class="hidden md:flex items-center gap-10">
+                        <NavLink to="/resources">Resources</NavLink>
+                        <NavLink to="/career-tools">Career Tools</NavLink>
+                        <NavLink to="/conference">Conference</NavLink>
+                        <NavLink to="/about">About</NavLink>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <Link to="/donate" class="px-6 py-2 text-sm font-bold bg-pastel-gray rounded-full hover:bg-slate-200 transition-colors">Donate</Link>
+                        <button class="px-6 py-2 text-sm font-bold bg-primary text-slate-900 rounded-full hover:opacity-90 transition-opacity">Sign Up</button>
+                    </div>
+                </div>
+            </nav>
+        );
+
+        const Footer = () => (
+            <footer class="bg-background-dark py-16 px-6 text-slate-300">
+                <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-slate-800 pb-12 mb-12">
+                    <div class="col-span-1 md:col-span-1 space-y-6">
+                        <div class="flex items-center gap-3 text-white">
+                            <div class="bg-primary p-1.5 rounded-lg">
+                                <span class="material-symbols-outlined text-slate-900 text-sm">auto_awesome</span>
+                            </div>
+                            <span class="text-lg font-bold">The Future of Success</span>
+                        </div>
+                        <p class="text-sm leading-relaxed">Empowering the next generation of leaders through expert coaching and actionable career resources.</p>
+                        <div class="flex gap-4">
+                            <a class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary hover:text-slate-900 transition-all" href="#"><span class="material-symbols-outlined">public</span></a>
+                            <a class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary hover:text-slate-900 transition-all" href="#"><span class="material-symbols-outlined">share</span></a>
+                            <a class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary hover:text-slate-900 transition-all" href="#"><span class="material-symbols-outlined">mail</span></a>
+                        </div>
+                    </div>
+                    <div>
+                        <h5 class="text-white font-bold mb-6">Platform</h5>
+                        <ul class="space-y-4 text-sm">
+                            <li><Link class="hover:text-primary transition-colors" to="/career-tools">Career Pathways</Link></li>
+                            <li><a class="hover:text-primary transition-colors" href="#">Expert Coaching</a></li>
+                            <li><Link class="hover:text-primary transition-colors" to="/resources">Resources Library</Link></li>
+                            <li><Link class="hover:text-primary transition-colors" to="/conference">Conferences</Link></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5 class="text-white font-bold mb-6">Company</h5>
+                        <ul class="space-y-4 text-sm">
+                            <li><Link class="hover:text-primary transition-colors" to="/about">About Us</Link></li>
+                            <li><a class="hover:text-primary transition-colors" href="#">Our Team</a></li>
+                            <li><a class="hover:text-primary transition-colors" href="#">Success Stories</a></li>
+                            <li><a class="hover:text-primary transition-colors" href="#">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5 class="text-white font-bold mb-6">Support</h5>
+                        <ul class="space-y-4 text-sm">
+                            <li><a class="hover:text-primary transition-colors" href="#">Help Center</a></li>
+                            <li><a class="hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+                            <li><a class="hover:text-primary transition-colors" href="#">Terms of Use</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-xs font-medium text-slate-500 uppercase tracking-widest">
+                    <p>© 2024 The Future of Success. All Rights Reserved.</p>
+                    <p>Designed for the ambitious and the brave.</p>
+                </div>
+            </footer>
+        );
+
+        // --- Screen Components ---
+
+        const HomePage = () => (
+            <div>
+                <Navbar />
+                <section class="bg-primary/30 dark:bg-primary/10 py-20 lg:py-32 px-6">
+                    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+                        <div class="space-y-8">
+                            <h1 class="text-5xl lg:text-7xl font-black leading-tight tracking-tight text-slate-900 dark:text-white">
+                                Unlock Your <br/> <span class="text-blue-600 dark:text-primary">Future Potential</span>
+                            </h1>
+                            <p class="text-lg lg:text-xl text-slate-700 dark:text-slate-300 max-w-xl leading-relaxed">
+                                A dedicated career development platform for students and early job seekers to jumpstart their professional journey with expert guidance.
+                            </p>
+                            <div class="flex flex-wrap gap-4">
+                                <button class="px-8 py-4 bg-primary text-slate-900 font-bold rounded-full shadow-lg shadow-primary/20 flex items-center gap-2 group">
+                                    Join Now <span class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span>
+                                </button>
+                                <Link to="/about" class="px-8 py-4 bg-white dark:bg-slate-800 font-bold rounded-full border border-slate-200 dark:border-slate-700 shadow-sm hover:bg-slate-50 transition-colors">
+                                    Learn More
+                                </Link>
+                            </div>
+                        </div>
+                        <div class="relative">
+                            <div class="aspect-square rounded-xl overflow-hidden shadow-2xl">
+                                <img alt="Students collaborating" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBX0TdOey0zHEs9uxPZaxE-AWK-87AmyUuEzSSMCaLL4RDjkkm9pIzLoH89hIJxTLSEWSI6_ocimAWGFBE72ie-nQMQ4bLQLxjI1UDvfd3RzfbSiC_lQJjwa-rMwp1K-5btt3BGpPwHoNkJjRBUTY8YS3yib4uKpmYZyI1VuUCQOXrShRLtL5wjXs1wbguawoAwneAXIPfdv6iGW4P--UuHmlvuSHcz_JUWU2d3kFm4McYLCYwRWDIxrZmkHoY7EAU2arU_HYts6J-f"/>
+                            </div>
+                            <div class="absolute -bottom-6 -left-6 bg-white dark:bg-slate-800 p-6 rounded-xl shadow-xl flex items-center gap-4 max-w-xs">
+                                <div class="bg-green-100 p-2 rounded-full">
+                                    <span class="material-symbols-outlined text-green-600">trending_up</span>
+                                </div>
+                                <div><p class="text-sm font-bold">10k+ Students</p><p class="text-xs text-slate-500">Successfully placed in 2024</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="bg-white dark:bg-slate-900/30 py-24 px-6">
+                    <div class="max-w-7xl mx-auto">
+                        <h2 class="text-4xl font-black text-slate-900 dark:text-white mb-12 text-center">Explore Opportunities</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            <Link to="/career-tools" class="bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-xl transition-all group">
+                                <div class="aspect-video bg-primary/20 overflow-hidden">
+                                    <span class="material-symbols-outlined text-6xl text-primary m-6">work</span>
+                                </div>
+                                <div class="p-6">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-primary">Career</span>
+                                    <h3 class="text-xl font-bold mt-2 mb-3 text-slate-900 dark:text-white">Career Pathways</h3>
+                                    <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">Discover roles and industries that match your skills and goals.</p>
+                                    <span class="inline-flex items-center gap-1 text-primary font-bold mt-4 group-hover:gap-2 transition-all">Learn more <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
+                                </div>
+                            </Link>
+                            <Link to="/resources" class="bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-xl transition-all group">
+                                <div class="aspect-video bg-pastel-pink/30 overflow-hidden">
+                                    <span class="material-symbols-outlined text-6xl text-pink-500 m-6">menu_book</span>
+                                </div>
+                                <div class="p-6">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-pink-500">Resources</span>
+                                    <h3 class="text-xl font-bold mt-2 mb-3 text-slate-900 dark:text-white">Resource Library</h3>
+                                    <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">Tools, templates, and guides to accelerate your growth.</p>
+                                    <span class="inline-flex items-center gap-1 text-primary font-bold mt-4 group-hover:gap-2 transition-all">Learn more <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
+                                </div>
+                            </Link>
+                            <Link to="/conference" class="bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-xl transition-all group">
+                                <div class="aspect-video bg-pastel-blue/30 overflow-hidden">
+                                    <span class="material-symbols-outlined text-6xl text-blue-500 m-6">groups</span>
+                                </div>
+                                <div class="p-6">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-blue-500">Events</span>
+                                    <h3 class="text-xl font-bold mt-2 mb-3 text-slate-900 dark:text-white">Conferences</h3>
+                                    <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">Join events and connect with industry leaders.</p>
+                                    <span class="inline-flex items-center gap-1 text-primary font-bold mt-4 group-hover:gap-2 transition-all">Learn more <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
+                                </div>
+                            </Link>
+                        </div>
+                    </div>
+                </section>
+                <section class="bg-pastel-gray dark:bg-slate-800/50 py-24 px-6">
+                    <div class="max-w-7xl mx-auto">
+                        <h2 class="text-4xl font-black text-slate-900 dark:text-white mb-12 text-center">Career Advice</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden flex flex-col sm:flex-row hover:shadow-lg transition-all">
+                                <div class="sm:w-40 flex-shrink-0 bg-primary/20 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-5xl text-primary">tips_and_updates</span>
+                                </div>
+                                <div class="p-6 flex-1">
+                                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">First Interview Tips</h3>
+                                    <p class="text-slate-500 dark:text-slate-400 text-sm mb-3">How to prepare and stand out in your first professional interview.</p>
+                                    <span class="text-xs text-slate-400">By Coach Team</span>
+                                </div>
+                            </div>
+                            <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden flex flex-col sm:flex-row hover:shadow-lg transition-all">
+                                <div class="sm:w-40 flex-shrink-0 bg-pastel-pink/30 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-5xl text-pink-500">psychology</span>
+                                </div>
+                                <div class="p-6 flex-1">
+                                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Mindset for Success</h3>
+                                    <p class="text-slate-500 dark:text-slate-400 text-sm mb-3">Building confidence and resilience in your career journey.</p>
+                                    <span class="text-xs text-slate-400">By Coach Team</span>
+                                </div>
+                            </div>
+                            <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden flex flex-col sm:flex-row hover:shadow-lg transition-all">
+                                <div class="sm:w-40 flex-shrink-0 bg-pastel-blue/30 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-5xl text-blue-500">description</span>
+                                </div>
+                                <div class="p-6 flex-1">
+                                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Resume That Gets Read</h3>
+                                    <p class="text-slate-500 dark:text-slate-400 text-sm mb-3">ATS-friendly formatting and strong bullet points.</p>
+                                    <span class="text-xs text-slate-400">By Coach Team</span>
+                                </div>
+                            </div>
+                            <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden flex flex-col sm:flex-row hover:shadow-lg transition-all">
+                                <div class="sm:w-40 flex-shrink-0 bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-5xl text-emerald-600">networking</span>
+                                </div>
+                                <div class="p-6 flex-1">
+                                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Networking Basics</h3>
+                                    <p class="text-slate-500 dark:text-slate-400 text-sm mb-3">How to build meaningful professional connections.</p>
+                                    <span class="text-xs text-slate-400">By Coach Team</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="bg-background-dark py-24 px-6 text-white">
+                    <div class="max-w-7xl mx-auto">
+                        <h2 class="text-4xl font-black text-white mb-12 text-center">Helpful Resources</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                            <div class="flex gap-4 p-6 rounded-xl bg-white/5 hover:bg-white/10 transition-colors">
+                                <div class="w-14 h-14 rounded-full bg-blue-500/20 flex items-center justify-center flex-shrink-0">
+                                    <span class="material-symbols-outlined text-blue-400">terminal</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-white mb-1">AI Workspace</h3>
+                                    <p class="text-slate-400 text-sm">Organize tasks and projects with smart tools.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 p-6 rounded-xl bg-white/5 hover:bg-white/10 transition-colors">
+                                <div class="w-14 h-14 rounded-full bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                                    <span class="material-symbols-outlined text-purple-400">analytics</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-white mb-1">Skill Tracker</h3>
+                                    <p class="text-slate-400 text-sm">Map and visualize your professional growth.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 p-6 rounded-xl bg-white/5 hover:bg-white/10 transition-colors">
+                                <div class="w-14 h-14 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0">
+                                    <span class="material-symbols-outlined text-emerald-400">psychology</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-white mb-1">Focus Flow</h3>
+                                    <p class="text-slate-400 text-sm">Deep work timer with soundscapes.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-center mt-10">
+                            <Link to="/resources" class="inline-flex items-center gap-2 text-primary font-bold hover:opacity-90">View all resources <span class="material-symbols-outlined">arrow_forward</span></Link>
+                        </div>
+                    </div>
+                </section>
+                <section class="bg-background-dark py-24 px-6 text-white overflow-hidden relative">
+                    <div class="absolute top-0 right-0 w-1/3 h-full bg-pastel-pink/10 blur-[120px] rounded-full"></div>
+                    <div class="max-w-7xl mx-auto relative z-10">
+                        <div class="flex flex-col lg:flex-row items-center gap-16">
+                            <div class="w-full lg:w-1/2">
+                                <div class="relative inline-block">
+                                    <div class="w-full h-full bg-pastel-pink absolute -top-4 -left-4 rounded-xl -z-10"></div>
+                                    <img alt="Alvin Wong" class="rounded-xl w-full aspect-[4/5] object-cover shadow-2xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvs7PP2VuCpOtKXhUq1Brk7xzSJjt-OXra_Ye3UbJTWLCKSDYulLf57IU_yl6abA4D3OM0qj6zsxQshdrvwTmJnXTh0xUDqNzh_pqrvTgn8Xk0sDDeQ5vGM0FkqaeysgaNsZxvzPoCBfzyM1fRB7xGRoImZQtweE0APp_aocLWcyJhfUNV-_bUg5zZ_RMvlcE975zgybVQWVojegw7IOJT4tu-8ahZLpe2eJhUg3yste79Ngeum-0doeC8YQBQDUhlAUNKuQkp3tAl"/>
+                                </div>
+                            </div>
+                            <div class="w-full lg:w-1/2 space-y-6">
+                                <div class="inline-block px-4 py-1 rounded-full bg-pastel-pink/20 text-pastel-pink text-sm font-bold tracking-wider uppercase">Meet the Founder</div>
+                                <h2 class="text-4xl lg:text-5xl font-bold">Alvin Wong</h2>
+                                <p class="text-xl text-pastel-pink/80 font-medium">Expert Coach & Motivational Speaker</p>
+                                <p class="text-slate-400 text-lg leading-relaxed">With over 15 years of experience in talent development and professional coaching, Alvin has dedicated his life to bridging the gap between academic education and professional success.</p>
+                                <div class="pt-6">
+                                    <button class="px-8 py-3 rounded-full bg-pastel-pink text-slate-900 font-bold hover:bg-white transition-colors flex items-center gap-2">
+                                        <span class="material-symbols-outlined">person_add</span> Follow Alvin's Journey
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <Footer />
+            </div>
+        );
+
+        const AboutPage = () => (
+            <div>
+                <Navbar />
+                <section class="relative h-[80vh] w-full flex items-center justify-center overflow-hidden">
+                    <div class="absolute inset-0 bg-slate-900/40 z-10"></div>
+                    <div class="absolute inset-0 bg-cover bg-center scale-105" style={{backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuASQJ4xWIYUgu0m9P5CFlhcJDlAkpVWR609uWsz2BN7-ELkR47lmV1HLequTAy8L9ecAa4SYHct88xahuFMdhnjWAZbKInUt1pMNpvmpEf7o0bPQgB8pu7KyAm3B8LZBmMXZN-9g5DLv6lQV_w4BK2ShAhNP1W_VHZvErp_T1fiEs0dc7v_HZitWa10hjv2UB6i4CSCqY7XTVKzUhFz82HEnQ7ybk7dLr8KHC4QA7BzM_wQ8N87s7a8Ct5wK12ytRz8jBKL5HINrMkt')"}}></div>
+                    <div class="relative z-20 text-center px-6 max-w-4xl">
+                        <div class="inline-block px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-sm text-white text-xs font-bold uppercase tracking-widest mb-6">About Us</div>
+                        <h1 class="text-5xl md:text-7xl font-black text-white mb-6 leading-tight">Our Mission</h1>
+                        <p class="text-xl text-white/90 max-w-2xl mx-auto font-light leading-relaxed">Redefining success through sustainability and personal growth for the modern era.</p>
+                    </div>
+                </section>
+                <section class="py-24 px-6 bg-white dark:bg-background-dark">
+                    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-20 items-center">
+                        <div class="space-y-8">
+                            <h2 class="text-4xl font-black text-slate-900 dark:text-white">A Vision for the <span class="text-primary">New Paradigm</span></h2>
+                            <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">At The Future of Success, we are dedicated to creating a world where success is measured by impact and well-being.</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+                                <div class="p-6 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
+                                    <span class="material-symbols-outlined text-primary mb-4 text-3xl">psychology</span>
+                                    <h3 class="font-bold text-lg mb-2">Innovation</h3>
+                                    <p class="text-sm text-slate-500">Pioneering new ways to work and achieve without burnout.</p>
+                                </div>
+                                <div class="p-6 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
+                                    <span class="material-symbols-outlined text-primary mb-4 text-3xl">eco</span>
+                                    <h3 class="font-bold text-lg mb-2">Sustainability</h3>
+                                    <p class="text-sm text-slate-500">A deep-rooted commitment to our planet's lasting health.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="relative group">
+                            <img alt="Team collaborating" class="relative rounded-xl w-full h-[500px] object-cover shadow-2xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpp9hVq6O0aApCttnyX8BnpnXr48lvhKZa1uTsI9N56HO4tROfXn3PYJWHJLRaEb4NDoPXGDrTx57W1r1vMkbk6uGOByIASqc08epmXaf--cycNrBRbt8eXnzClrgfY3CHHPILJCraJRTCw-E7aNKRaDkpvo1tiKeczlYMbkf-RYDy3v4rCFQN8MUJQtwwvZ48upYfOGcRnqfTAIAac6iF6FHbtNGDjDEhrnQKVFbc4jhN4oVPL-YbyFCJub8yO1QUdWcJXGffmtU-"/>
+                        </div>
+                    </div>
+                </section>
+                <section class="bg-pastel-gray dark:bg-slate-800/50 py-24 px-6">
+                    <div class="max-w-7xl mx-auto">
+                        <h2 class="text-4xl font-black text-slate-900 dark:text-white mb-12 text-center">Latest News</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden flex flex-col sm:flex-row">
+                                <div class="sm:w-40 aspect-video sm:aspect-auto bg-primary/20 flex-shrink-0"></div>
+                                <div class="p-6 flex-1">
+                                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">New Partnership for Student Placements</h3>
+                                    <p class="text-slate-500 dark:text-slate-400 text-sm mb-3">We are excited to announce a partnership with leading firms to expand placement opportunities.</p>
+                                    <span class="text-xs text-slate-400">March 2025</span>
+                                </div>
+                            </div>
+                            <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden flex flex-col sm:flex-row">
+                                <div class="sm:w-40 aspect-video sm:aspect-auto bg-pastel-pink/30 flex-shrink-0"></div>
+                                <div class="p-6 flex-1">
+                                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Conference 2026 Early Bird Registration</h3>
+                                    <p class="text-slate-500 dark:text-slate-400 text-sm mb-3">Register early for The Future of Success conference and save your spot.</p>
+                                    <span class="text-xs text-slate-400">February 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="bg-white dark:bg-background-dark py-24 px-6">
+                    <div class="max-w-7xl mx-auto">
+                        <h2 class="text-4xl font-black text-slate-900 dark:text-white mb-12 text-center">Our Blog</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            <div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl overflow-hidden border border-slate-100 dark:border-slate-700">
+                                <div class="flex items-center gap-3 p-4 border-b border-slate-100 dark:border-slate-700">
+                                    <div class="w-10 h-10 rounded-full bg-primary flex-shrink-0"></div>
+                                    <div>
+                                        <p class="font-bold text-slate-900 dark:text-white text-sm">The Future of Success</p>
+                                        <p class="text-xs text-slate-500">Jan 15, 2025</p>
+                                    </div>
+                                </div>
+                                <div class="aspect-video bg-pastel-blue/30"></div>
+                                <div class="p-4">
+                                    <p class="text-slate-700 dark:text-slate-300 text-sm">Building a career that matters starts with clarity and community. Here is how we support the next generation.</p>
+                                    <span class="inline-block mt-2 text-xs font-bold text-primary">Read more</span>
+                                </div>
+                            </div>
+                            <div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl overflow-hidden border border-slate-100 dark:border-slate-700">
+                                <div class="flex items-center gap-3 p-4 border-b border-slate-100 dark:border-slate-700">
+                                    <div class="w-10 h-10 rounded-full bg-pastel-pink flex-shrink-0"></div>
+                                    <div>
+                                        <p class="font-bold text-slate-900 dark:text-white text-sm">The Future of Success</p>
+                                        <p class="text-xs text-slate-500">Jan 8, 2025</p>
+                                    </div>
+                                </div>
+                                <div class="aspect-video bg-pastel-pink/30"></div>
+                                <div class="p-4">
+                                    <p class="text-slate-700 dark:text-slate-300 text-sm">Sustainability and success: why the new paradigm puts well-being at the center.</p>
+                                    <span class="inline-block mt-2 text-xs font-bold text-primary">Read more</span>
+                                </div>
+                            </div>
+                            <div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl overflow-hidden border border-slate-100 dark:border-slate-700">
+                                <div class="flex items-center gap-3 p-4 border-b border-slate-100 dark:border-slate-700">
+                                    <div class="w-10 h-10 rounded-full bg-primary flex-shrink-0"></div>
+                                    <div>
+                                        <p class="font-bold text-slate-900 dark:text-white text-sm">The Future of Success</p>
+                                        <p class="text-xs text-slate-500">Dec 20, 2024</p>
+                                    </div>
+                                </div>
+                                <div class="aspect-video bg-primary/20"></div>
+                                <div class="p-4">
+                                    <p class="text-slate-700 dark:text-slate-300 text-sm">Year in review: 10k+ students placed and growing. Thank you to our community.</p>
+                                    <span class="inline-block mt-2 text-xs font-bold text-primary">Read more</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="bg-pastel-cream dark:bg-slate-800/50 py-24 px-6">
+                    <div class="max-w-7xl mx-auto">
+                        <h2 class="text-4xl font-black text-slate-900 dark:text-white mb-12 text-center">What Our Clients Say</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            <div class="bg-white dark:bg-slate-800 p-8 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700">
+                                <div class="flex gap-1 mb-4">
+                                    {[1,2,3,4,5].map(i => <span key={i} class="material-symbols-outlined text-amber-400 text-xl">star</span>)}
+                                </div>
+                                <p class="text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">"The coaching and resources here gave me the confidence to land my first role. I could not recommend it more."</p>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-full bg-primary flex-shrink-0"></div>
+                                    <div>
+                                        <p class="font-bold text-slate-900 dark:text-white">Sarah M.</p>
+                                        <p class="text-xs text-slate-500">Recent graduate</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-white dark:bg-slate-800 p-8 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700">
+                                <div class="flex gap-1 mb-4">
+                                    {[1,2,3,4,5].map(i => <span key={i} class="material-symbols-outlined text-amber-400 text-xl">star</span>)}
+                                </div>
+                                <p class="text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">"Clear, actionable advice. The resume builder and interview prep made a real difference."</p>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-full bg-pastel-pink flex-shrink-0"></div>
+                                    <div>
+                                        <p class="font-bold text-slate-900 dark:text-white">James K.</p>
+                                        <p class="text-xs text-slate-500">Software engineer</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-white dark:bg-slate-800 p-8 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700">
+                                <div class="flex gap-1 mb-4">
+                                    {[1,2,3,4,5].map(i => <span key={i} class="material-symbols-outlined text-amber-400 text-xl">star</span>)}
+                                </div>
+                                <p class="text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">"A community that actually cares. The events and networking opportunities are invaluable."</p>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-full bg-pastel-blue flex-shrink-0"></div>
+                                    <div>
+                                        <p class="font-bold text-slate-900 dark:text-white">Alex T.</p>
+                                        <p class="text-xs text-slate-500">Marketing professional</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <Footer />
+            </div>
+        );
+
+        const ResourcesPage = () => (
+            <div>
+                <Navbar />
+                <section class="relative overflow-hidden bg-pastel-pink dark:bg-pink-950/20 py-24 px-6">
+                    <div class="max-w-7xl mx-auto flex flex-col items-center text-center">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-white/50 dark:bg-white/10 rounded-full text-xs font-bold uppercase tracking-widest text-pink-600 dark:text-pink-300 mb-8">
+                            <span class="material-symbols-outlined text-sm">rocket_launch</span> New Resources Added Daily
+                        </div>
+                        <h1 class="text-5xl md:text-7xl font-black text-slate-900 dark:text-white leading-tight mb-6 max-w-4xl">Empower Your <span class="text-pink-500">Journey</span></h1>
+                        <p class="text-lg md:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mb-10 font-light">Curating the best assets for your professional growth and future-proofing your skills.</p>
+                        <div class="flex flex-wrap justify-center gap-4">
+                            <button class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-8 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform shadow-lg">Explore Directory</button>
+                            <button class="bg-white/80 dark:bg-slate-800 px-8 py-4 rounded-full font-bold text-lg hover:bg-white transition-colors border border-pink-100 dark:border-pink-900">View Roadmap</button>
+                        </div>
+                    </div>
+                </section>
+                <section class="bg-pastel-gray dark:bg-slate-900/40 py-20 px-6">
+                    <div class="max-w-7xl mx-auto">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            <div class="bg-white dark:bg-slate-800 p-8 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 group">
+                                <div class="bg-blue-50 dark:bg-blue-900/30 w-14 h-14 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                                    <span class="material-symbols-outlined text-blue-500">terminal</span>
+                                </div>
+                                <h3 class="text-xl font-bold mb-3">AI Workspace Pro</h3>
+                                <p class="text-slate-500 dark:text-slate-400 mb-6 leading-relaxed">A comprehensive AI-driven task manager that organizes your workflow.</p>
+                                <button class="text-primary hover:text-blue-600 font-bold transition-colors">Try Now</button>
+                            </div>
+                            <div class="bg-white dark:bg-slate-800 p-8 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 group">
+                                <div class="bg-purple-50 dark:bg-purple-900/30 w-14 h-14 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                                    <span class="material-symbols-outlined text-purple-500">analytics</span>
+                                </div>
+                                <h3 class="text-xl font-bold mb-3">SkillTracker</h3>
+                                <p class="text-slate-500 dark:text-slate-400 mb-6 leading-relaxed">Visualize your professional growth and map out skills.</p>
+                                <button class="text-primary hover:text-blue-600 font-bold transition-colors">Try Now</button>
+                            </div>
+                            <div class="bg-white dark:bg-slate-800 p-8 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 group">
+                                <div class="bg-emerald-50 dark:bg-emerald-900/30 w-14 h-14 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                                    <span class="material-symbols-outlined text-emerald-500">psychology</span>
+                                </div>
+                                <h3 class="text-xl font-bold mb-3">FocusFlow</h3>
+                                <p class="text-slate-500 dark:text-slate-400 mb-6 leading-relaxed">Advanced deep work timer with neuro-science backed soundscapes.</p>
+                                <button class="text-primary hover:text-blue-600 font-bold transition-colors">Try Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="bg-white dark:bg-slate-900/30 py-24 px-6">
+                    <div class="max-w-7xl mx-auto">
+                        <h2 class="text-4xl font-black text-slate-900 dark:text-white mb-12 text-center">Cover Letter & CV Samples</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="bg-slate-50 dark:bg-slate-800 rounded-xl p-6 border border-slate-100 dark:border-slate-700 flex items-center gap-6 group hover:shadow-lg transition-all cursor-pointer">
+                                <div class="w-16 h-20 bg-primary/30 rounded flex items-center justify-center flex-shrink-0">
+                                    <span class="material-symbols-outlined text-primary text-3xl">description</span>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Software Engineer CV</h3>
+                                    <p class="text-slate-500 dark:text-slate-400 text-sm">ATS-optimized template with project highlights.</p>
+                                    <span class="text-primary font-bold text-sm mt-2 inline-block group-hover:underline">Download</span>
+                                </div>
+                            </div>
+                            <div class="bg-slate-50 dark:bg-slate-800 rounded-xl p-6 border border-slate-100 dark:border-slate-700 flex items-center gap-6 group hover:shadow-lg transition-all cursor-pointer">
+                                <div class="w-16 h-20 bg-pastel-pink/50 rounded flex items-center justify-center flex-shrink-0">
+                                    <span class="material-symbols-outlined text-pink-500 text-3xl">mail</span>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Cover Letter Sample</h3>
+                                    <p class="text-slate-500 dark:text-slate-400 text-sm">Strong opening and structure for any role.</p>
+                                    <span class="text-primary font-bold text-sm mt-2 inline-block group-hover:underline">Download</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="bg-pastel-cream dark:bg-slate-800/50 py-24 px-6">
+                    <div class="max-w-4xl mx-auto">
+                        <h2 class="text-4xl font-black text-slate-900 dark:text-white mb-12 text-center">Essential Tips</h2>
+                        <ul class="space-y-6">
+                            <li class="flex gap-4 p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700">
+                                <span class="material-symbols-outlined text-primary flex-shrink-0">check_circle</span>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 dark:text-white mb-1">Tailor every application</h3>
+                                    <p class="text-slate-600 dark:text-slate-400 text-sm">Match your resume and cover letter to the job description and company.</p>
+                                </div>
+                            </li>
+                            <li class="flex gap-4 p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700">
+                                <span class="material-symbols-outlined text-primary flex-shrink-0">check_circle</span>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 dark:text-white mb-1">Prepare stories for interviews</h3>
+                                    <p class="text-slate-600 dark:text-slate-400 text-sm">Use the STAR method: Situation, Task, Action, Result.</p>
+                                </div>
+                            </li>
+                            <li class="flex gap-4 p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700">
+                                <span class="material-symbols-outlined text-primary flex-shrink-0">check_circle</span>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 dark:text-white mb-1">Follow up after applying</h3>
+                                    <p class="text-slate-600 dark:text-slate-400 text-sm">A short, polite follow-up email can keep you on the recruiter's radar.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+                <section class="bg-background-dark py-24 px-6 text-white">
+                    <div class="max-w-7xl mx-auto">
+                        <h2 class="text-4xl font-black text-white mb-12 text-center">What Students Say</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            <div class="bg-white/5 p-8 rounded-xl border border-white/10">
+                                <div class="flex gap-1 mb-4">
+                                    {[1,2,3,4,5].map(i => <span key={i} class="material-symbols-outlined text-amber-400 text-xl">star</span>)}
+                                </div>
+                                <p class="text-slate-300 mb-6 leading-relaxed">"The resources here are gold. I used the CV sample and got my first offer."</p>
+                                <p class="font-bold text-white">Taylor M.</p>
+                            </div>
+                            <div class="bg-white/5 p-8 rounded-xl border border-white/10">
+                                <div class="flex gap-1 mb-4">
+                                    {[1,2,3,4,5].map(i => <span key={i} class="material-symbols-outlined text-amber-400 text-xl">star</span>)}
+                                </div>
+                                <p class="text-slate-300 mb-6 leading-relaxed">"Essential Tips section is bookmarked. Simple and actionable."</p>
+                                <p class="font-bold text-white">Morgan K.</p>
+                            </div>
+                            <div class="bg-white/5 p-8 rounded-xl border border-white/10">
+                                <div class="flex gap-1 mb-4">
+                                    {[1,2,3,4,5].map(i => <span key={i} class="material-symbols-outlined text-amber-400 text-xl">star</span>)}
+                                </div>
+                                <p class="text-slate-300 mb-6 leading-relaxed">"AI Workspace Pro and SkillTracker changed how I plan my week."</p>
+                                <p class="font-bold text-white">Casey J.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <Footer />
+            </div>
+        );
+
+        const CareerToolsPage = () => (
+            <div>
+                <Navbar />
+                <section class="bg-primary py-20 lg:py-32 px-6">
+                    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div class="space-y-8">
+                            <h1 class="text-5xl lg:text-7xl font-black text-slate-900 leading-[1.1] tracking-tight">Kickstart Your <br/><span class="text-white">Career</span></h1>
+                            <p class="text-xl text-slate-800 max-w-xl font-medium opacity-90">Empowering young professionals with the tools, advice, and resources they need.</p>
+                            <div class="flex flex-wrap gap-4">
+                                <button class="bg-slate-900 text-white px-10 py-5 rounded-full font-bold text-lg hover:scale-105 transition-transform">Get Started</button>
+                                <button class="bg-white/30 backdrop-blur-sm border border-white/50 text-slate-900 px-10 py-5 rounded-full font-bold text-lg hover:bg-white/50 transition-all">View Guide</button>
+                            </div>
+                        </div>
+                        <div class="relative group">
+                            <div class="relative aspect-[4/3] rounded-xl overflow-hidden shadow-2xl bg-white">
+                                <img alt="Team Work" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBc-KBpp44nLBWieASQsjNr4p2Z7SrPEls4vpdp4NMenoJaweINNw8yWjdKBgBX8E3OJMJfzGxr8XuVzO4tYcDD9YKUvWq59Kl794AZzgVaQBVmfnapX4N5-SbVFgNlQOd4f3y-sJ74g8m-JsNY7L1W3x5qVpPMR_Rpwq7I9poNF5x6m-Uz25whiW2TK7k_Ko4nmTAWI-xb7iDi8UYT3jQoBB9_xQD3c3HJqiIOZsJUhyD0BJePKTuoMTGJpYHfMdLkT_2MjzJSJnXH"/>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="bg-cream py-24 px-6">
+                    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-white p-10 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 group cursor-pointer border border-amber-50">
+                            <div class="size-16 bg-cream rounded-full flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-amber-600 text-3xl">description</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-slate-900 mb-4">Resume Builder</h3>
+                            <p class="text-slate-600 mb-8 leading-relaxed">Create a professional, ATS-friendly resume in minutes.</p>
+                            <div class="flex items-center text-amber-600 font-bold group-hover:gap-2 transition-all"><span>Get Building</span><span class="material-symbols-outlined">arrow_forward</span></div>
+                        </div>
+                        <div class="bg-white p-10 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 group cursor-pointer border border-amber-50">
+                            <div class="size-16 bg-cream rounded-full flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-amber-600 text-3xl">work</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-slate-900 mb-4">First Job Guide</h3>
+                            <p class="text-slate-600 mb-8 leading-relaxed">Everything you need to know about landing your very first role.</p>
+                            <div class="flex items-center text-amber-600 font-bold group-hover:gap-2 transition-all"><span>Read Guide</span><span class="material-symbols-outlined">arrow_forward</span></div>
+                        </div>
+                        <div class="bg-white p-10 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 group cursor-pointer border border-amber-50">
+                            <div class="size-16 bg-cream rounded-full flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-amber-600 text-3xl">map</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-slate-900 mb-4">Career Paths</h3>
+                            <p class="text-slate-600 mb-8 leading-relaxed">Explore different industries and roles to find what fits.</p>
+                            <div class="flex items-center text-amber-600 font-bold group-hover:gap-2 transition-all"><span>Explore Paths</span><span class="material-symbols-outlined">arrow_forward</span></div>
+                        </div>
+                    </div>
+                </section>
+                <section class="bg-white py-24 px-6">
+                    <div class="max-w-7xl mx-auto">
+                        <h2 class="text-4xl font-black text-slate-900 mb-12 text-center">Latest Blogs and News</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            <div class="bg-slate-50 rounded-xl overflow-hidden border border-slate-100 hover:shadow-lg transition-all">
+                                <div class="aspect-video bg-primary/20"></div>
+                                <div class="p-6">
+                                    <h3 class="text-lg font-bold text-slate-900 mb-2">Resume Tips That Get You Noticed</h3>
+                                    <p class="text-slate-500 text-sm mb-3">Key formatting and content strategies for ATS and recruiters.</p>
+                                    <span class="text-xs text-slate-400">Feb 2025</span>
+                                </div>
+                            </div>
+                            <div class="bg-slate-50 rounded-xl overflow-hidden border border-slate-100 hover:shadow-lg transition-all">
+                                <div class="aspect-video bg-pastel-pink/30"></div>
+                                <div class="p-6">
+                                    <h3 class="text-lg font-bold text-slate-900 mb-2">First Job Negotiation Guide</h3>
+                                    <p class="text-slate-500 text-sm mb-3">How to discuss salary and benefits with confidence.</p>
+                                    <span class="text-xs text-slate-400">Jan 2025</span>
+                                </div>
+                            </div>
+                            <div class="bg-slate-50 rounded-xl overflow-hidden border border-slate-100 hover:shadow-lg transition-all">
+                                <div class="aspect-video bg-pastel-blue/30"></div>
+                                <div class="p-6">
+                                    <h3 class="text-lg font-bold text-slate-900 mb-2">Networking Without the Awkwardness</h3>
+                                    <p class="text-slate-500 text-sm mb-3">Practical steps to build your professional network.</p>
+                                    <span class="text-xs text-slate-400">Jan 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="bg-pastel-gray py-24 px-6">
+                    <div class="max-w-7xl mx-auto">
+                        <h2 class="text-4xl font-black text-slate-900 mb-12 text-center">What Our Users Say</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            <div class="bg-white p-8 rounded-xl shadow-sm border border-slate-100">
+                                <div class="flex gap-1 mb-4">
+                                    {[1,2,3,4,5].map(i => <span key={i} class="material-symbols-outlined text-amber-400 text-xl">star</span>)}
+                                </div>
+                                <p class="text-slate-600 mb-6 leading-relaxed">"The Resume Builder saved me hours. My new CV got me three callbacks in a week."</p>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-full bg-primary flex-shrink-0"></div>
+                                    <p class="font-bold text-slate-900">Chris P.</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-8 rounded-xl shadow-sm border border-slate-100">
+                                <div class="flex gap-1 mb-4">
+                                    {[1,2,3,4,5].map(i => <span key={i} class="material-symbols-outlined text-amber-400 text-xl">star</span>)}
+                                </div>
+                                <p class="text-slate-600 mb-6 leading-relaxed">"First Job Guide was exactly what I needed. Clear, practical, and reassuring."</p>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-full bg-pastel-pink flex-shrink-0"></div>
+                                    <p class="font-bold text-slate-900">Jordan L.</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-8 rounded-xl shadow-sm border border-slate-100">
+                                <div class="flex gap-1 mb-4">
+                                    {[1,2,3,4,5].map(i => <span key={i} class="material-symbols-outlined text-amber-400 text-xl">star</span>)}
+                                </div>
+                                <p class="text-slate-600 mb-6 leading-relaxed">"Career Paths helped me narrow down what I want. Now I have a clear direction."</p>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-full bg-pastel-blue flex-shrink-0"></div>
+                                    <p class="font-bold text-slate-900">Sam R.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <Footer />
+            </div>
+        );
+
+        const ConferencePage = () => (
+            <div>
+                <Navbar />
+                <section class="bg-primary py-20 lg:py-32 px-6">
+                    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+                        <div class="space-y-8">
+                            <h1 class="text-5xl lg:text-7xl font-black leading-tight tracking-tight text-slate-900">Welcome to the Event Conference</h1>
+                            <p class="text-xl text-slate-800/80 leading-relaxed max-w-xl">Join us for 'The Future of Success' where industry leaders share insights on innovation.</p>
+                            <div class="flex flex-wrap gap-4">
+                                <button class="bg-slate-900 text-white px-8 py-4 rounded-full text-lg font-bold hover:bg-slate-800 transition-all flex items-center gap-2">Register Now <span class="material-symbols-outlined">arrow_forward</span></button>
+                                <button class="bg-white/50 backdrop-blur-sm border-2 border-slate-900 text-slate-900 px-8 py-4 rounded-full text-lg font-bold hover:bg-white transition-all">View Schedule</button>
+                            </div>
+                        </div>
+                        <div class="relative group">
+                            <div class="relative aspect-video rounded-xl overflow-hidden shadow-2xl border-4 border-white/50 bg-center bg-cover" style={{backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuAI1ghlhiDbEBYv_O4m75Dneg2Lrb7WDqATM4xDHKEDyRNMAfAVXsPjoZCjdtOisWEq49OqxfOtjqknJGf1na32Im5rRwVZy4VPq5Nx-eJTyCFFGGEYFYgdbyq7HLtP2sDrLBDYGSXInk0B5ZmQr8ForMNiWdnjC0IkglqoH9FVATOp1XJjxtyGPYGBKPSTkS9uPQ1LhC0sYxO6QNSahdfSSFEdW8FEsmqpt8S-SOH57dOGEdiEYnsSeNtkcWqGLhBqKAXnOkvjzIUo')"}}></div>
+                        </div>
+                    </div>
+                </section>
+                <section class="bg-light-gray py-24 px-6">
+                    <div class="max-w-7xl mx-auto text-center mb-16 space-y-4">
+                        <h2 class="text-4xl font-black text-slate-900">Featured Speakers</h2>
+                        <div class="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto mt-12">
+                            <div class="bg-white p-8 rounded-xl shadow-sm border border-slate-100">
+                                <div class="w-48 h-48 mx-auto mb-6 rounded-full overflow-hidden border-8 border-primary/20 bg-cover bg-center" style={{backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuBTEr0E5QRZryOtPA3ar6aYttHXYhl-_Zsb8WJHgjtfwgHNCHRDoW42Htxa-f8E55h908wtMBhNA3dEKuyoO8uInRT071X2_6rYSzFZ3a97yg3_BmXbBqAHiT03HijJ_MQ8XouVL6H-3R4IlTg9ZDGtaobogG7riDVsrmvAzks3XPkxEqv8HueBcdu0rgZKbo6VA5pmOr7Yj6KyUG_qE52Q14kqUhDyFReBZfAgh0CZlCvFx6FjSWPYp5tN7G5a6aDvtevi14lUL6ZJ')"}}></div>
+                                <h3 class="text-2xl font-bold text-slate-900">Dr. John Smith</h3>
+                                <p class="text-blue-600 font-semibold mb-4">Keynote Speaker</p>
+                                <p class="text-slate-600">Pioneer in AI ethics and organizational behavior.</p>
+                            </div>
+                            <div class="bg-white p-8 rounded-xl shadow-sm border border-slate-100">
+                                <div class="w-48 h-48 mx-auto mb-6 rounded-full overflow-hidden border-8 border-primary/20 bg-cover bg-center" style={{backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuC1EMCHbeTV5Ys8ThR9SsesA8CiXvQRmLXF7_q24VzAPPg7kJa3hMA6vDIvAo1W2maCuAyljztjaQHnNB6_EgByz-IbPaGwx8MRBM9ZaKac-snR7kYgQMQkcLm5v8swJzrko6a4VZB6vx8QC65aEYrRGAomz3ycjum2qtPX7lbxv2OPQdks7054OjWSl7kvJsB51-RVq3DgZeZoEa3-Fs1KC7EsPTsbpXwFU1g-W1Eh3RoFBxWrwOSEqzcF8WRlKuTiYVLjXzzQTYrb')"}}></div>
+                                <h3 class="text-2xl font-bold text-slate-900">Mr. John Doe</h3>
+                                <p class="text-blue-600 font-semibold mb-4">Industry Expert</p>
+                                <p class="text-slate-600">Venture capitalist and former CTO.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="bg-white py-24 px-6">
+                    <div class="max-w-7xl mx-auto">
+                        <h2 class="text-4xl font-black text-slate-900 mb-12 text-center">Conference Schedule</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="p-6 rounded-xl border-2 border-slate-100 hover:border-primary/30 transition-colors">
+                                <p class="text-sm font-bold text-primary uppercase tracking-wider mb-2">Day 1</p>
+                                <p class="text-2xl font-bold text-slate-900 mb-1">9:00 AM</p>
+                                <h3 class="font-bold text-slate-900 mb-2">Opening Keynote</h3>
+                                <p class="text-slate-600 text-sm">Dr. John Smith on AI ethics and the future of work.</p>
+                            </div>
+                            <div class="p-6 rounded-xl border-2 border-slate-100 hover:border-primary/30 transition-colors">
+                                <p class="text-sm font-bold text-primary uppercase tracking-wider mb-2">Day 1</p>
+                                <p class="text-2xl font-bold text-slate-900 mb-1">11:00 AM</p>
+                                <h3 class="font-bold text-slate-900 mb-2">Panel: Career Transitions</h3>
+                                <p class="text-slate-600 text-sm">Industry experts share strategies for pivoting and growth.</p>
+                            </div>
+                            <div class="p-6 rounded-xl border-2 border-slate-100 hover:border-primary/30 transition-colors">
+                                <p class="text-sm font-bold text-primary uppercase tracking-wider mb-2">Day 2</p>
+                                <p class="text-2xl font-bold text-slate-900 mb-1">2:00 PM</p>
+                                <h3 class="font-bold text-slate-900 mb-2">Networking Session</h3>
+                                <p class="text-slate-600 text-sm">Connect with peers and mentors in your field.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="bg-pastel-gray py-24 px-6">
+                    <div class="max-w-xl mx-auto">
+                        <h2 class="text-3xl font-black text-slate-900 mb-6 text-center">Register for Event Conference 2026</h2>
+                        <p class="text-slate-600 text-center mb-8">Secure your spot and join industry leaders for two days of insights and networking.</p>
+                        <div class="bg-white p-8 rounded-xl shadow-sm border border-slate-100 space-y-6">
+                            <input class="w-full px-6 py-4 rounded-full border border-slate-200 focus:ring-2 focus:ring-primary focus:border-primary bg-white" placeholder="Full Name" type="text"/>
+                            <input class="w-full px-6 py-4 rounded-full border border-slate-200 focus:ring-2 focus:ring-primary focus:border-primary bg-white" placeholder="Email" type="email"/>
+                            <div>
+                                <p class="text-sm font-bold text-slate-700 mb-3">Conference pass</p>
+                                <div class="flex gap-4">
+                                    <label class="flex-1 cursor-pointer">
+                                        <input class="peer sr-only" name="pass" type="radio" value="full"/>
+                                        <div class="py-3 text-center rounded-full border-2 border-slate-100 peer-checked:border-primary peer-checked:bg-primary/10 font-bold text-slate-900">Full pass</div>
+                                    </label>
+                                    <label class="flex-1 cursor-pointer">
+                                        <input class="peer sr-only" name="pass" type="radio" value="day"/>
+                                        <div class="py-3 text-center rounded-full border-2 border-slate-100 peer-checked:border-primary peer-checked:bg-primary/10 font-bold text-slate-900">Day pass</div>
+                                    </label>
+                                </div>
+                            </div>
+                            <button class="w-full bg-slate-900 text-white py-4 rounded-full font-bold text-lg hover:bg-slate-800 transition-all">Submit Registration</button>
+                        </div>
+                    </div>
+                </section>
+                <Footer />
+            </div>
+        );
+
+        const DonatePage = () => {
+            useEffect(() => {
+                if (window.location.hash === '#donate-form') {
+                    const scrollToForm = () => {
+                        const el = document.getElementById('donate-form');
+                        if (el) el.scrollIntoView({ behavior: 'smooth' });
+                    };
+                    setTimeout(scrollToForm, 100);
+                }
+            }, []);
+            return (
+            <div>
+                <Navbar />
+                <section class="bg-primary py-20 md:py-32 px-6">
+                    <div class="max-w-4xl mx-auto text-center">
+                        <h1 class="text-4xl md:text-6xl font-black text-slate-900 leading-tight mb-6">Make a Difference Today</h1>
+                        <p class="text-lg md:text-xl text-slate-800 font-medium mb-10 max-w-2xl mx-auto opacity-80">Your contribution fuels the future of success for our entire community.</p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                            <Link to="/donate#donate-form" class="w-full sm:w-auto bg-slate-900 text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-slate-800 transition-all shadow-xl text-center inline-block">Donate Now</Link>
+                            <button class="w-full sm:w-auto bg-white/50 backdrop-blur-sm text-slate-900 px-10 py-4 rounded-full font-bold text-lg hover:bg-white/70 transition-all">View Impact</button>
+                        </div>
+                    </div>
+                </section>
+                <section class="bg-white py-16 px-6 border-b border-slate-100">
+                    <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center gap-8">
+                        <div class="w-24 h-24 rounded-full bg-primary flex-shrink-0 overflow-hidden">
+                            <img alt="Beneficiary" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvs7PP2VuCpOtKXhUq1Brk7xzSJjt-OXra_Ye3UbJTWLCKSDYulLf57IU_yl6abA4D3OM0qj6zsxQshdrvwTmJnXTh0xUDqNzh_pqrvTgn8Xk0sDDeQ5vGM0FkqaeysgaNsZxvzPoCBfzyM1fRB7xGRoImZQtweE0APp_aocLWcyJhfUNV-_bUg5zZ_RMvlcE975zgybVQWVojegw7IOJT4tu-8ahZLpe2eJhUg3yste79Ngeum-0doeC8YQBQDUhlAUNKuQkp3tAl"/>
+                        </div>
+                        <div class="text-center sm:text-left">
+                            <p class="text-slate-600 italic mb-2">"Your donation helps students like me access coaching and land their first job. Thank you for believing in the next generation."</p>
+                            <p class="font-bold text-slate-900">Maria L., Scholarship recipient</p>
+                        </div>
+                    </div>
+                </section>
+                <section id="donate-form" class="bg-white py-20 px-6">
+                    <div class="max-w-3xl mx-auto">
+                        <div class="text-center mb-12">
+                            <h2 class="text-3xl font-bold mb-4">Choose Your Donation Amount</h2>
+                            <p class="text-slate-500">Every dollar goes directly to supporting our community initiatives.</p>
+                        </div>
+                        <div class="space-y-8">
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                {["10", "25", "50", "Custom"].map((val, idx) => (
+                                    <label key={idx} class="relative flex cursor-pointer group">
+                                        <input class="peer sr-only" name="donation_amount" type="radio" value={val}/>
+                                        <div class="w-full py-4 text-center rounded-full border-2 border-slate-100 peer-checked:border-primary peer-checked:bg-primary/10 transition-all group-hover:border-primary/50">
+                                            <span class="text-xl font-bold">{val === "Custom" ? "Custom" : `$${val}`}</span>
+                                        </div>
+                                    </label>
+                                ))}
+                            </div>
+                            <div class="p-8 bg-donor-gray rounded-xl space-y-4">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <span class="material-symbols-outlined text-slate-400">lock</span>
+                                    <span class="text-xs font-bold text-slate-500 uppercase tracking-widest">Secure Payment</span>
+                                </div>
+                                <input class="w-full px-6 py-4 rounded-full border-slate-200 focus:ring-primary focus:border-primary bg-white" placeholder="Card Number" type="text"/>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <input class="w-full px-6 py-4 rounded-full border-slate-200 focus:ring-primary focus:border-primary bg-white" placeholder="MM/YY" type="text"/>
+                                    <input class="w-full px-6 py-4 rounded-full border-slate-200 focus:ring-primary focus:border-primary bg-white" placeholder="CVV" type="text"/>
+                                </div>
+                            </div>
+                            <button class="w-full bg-primary text-slate-900 py-5 rounded-full font-black text-xl hover:opacity-90 transition-all shadow-lg">Complete Donation</button>
+                        </div>
+                    </div>
+                </section>
+                <section class="bg-pastel-cream py-24 px-6">
+                    <div class="max-w-7xl mx-auto">
+                        <h2 class="text-4xl font-black text-slate-900 mb-12 text-center">What Our Donors Say</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="bg-white rounded-xl overflow-hidden shadow-sm border border-slate-100">
+                                <div class="flex items-center gap-3 p-4 border-b border-slate-100">
+                                    <div class="w-12 h-12 rounded-full bg-primary flex-shrink-0"></div>
+                                    <div>
+                                        <p class="font-bold text-slate-900">David R.</p>
+                                        <p class="text-xs text-slate-500">Monthly donor since 2023</p>
+                                    </div>
+                                </div>
+                                <div class="p-6">
+                                    <p class="text-slate-600 leading-relaxed">"Knowing my contribution goes directly to coaching and resources for students makes giving easy. The impact reports keep me connected."</p>
+                                </div>
+                            </div>
+                            <div class="bg-white rounded-xl overflow-hidden shadow-sm border border-slate-100">
+                                <div class="flex items-center gap-3 p-4 border-b border-slate-100">
+                                    <div class="w-12 h-12 rounded-full bg-pastel-pink flex-shrink-0"></div>
+                                    <div>
+                                        <p class="font-bold text-slate-900">Jennifer W.</p>
+                                        <p class="text-xs text-slate-500">One-time donor</p>
+                                    </div>
+                                </div>
+                                <div class="p-6">
+                                    <p class="text-slate-600 leading-relaxed">"I wish I had access to something like this when I was starting out. Proud to support the next generation of professionals."</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="bg-primary/20 py-24 px-6">
+                    <div class="max-w-2xl mx-auto text-center">
+                        <h2 class="text-3xl font-black text-slate-900 mb-4">Join Our Community</h2>
+                        <p class="text-slate-700 mb-8">Stay updated with impact stories, events, and career tips. No spam.</p>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input class="flex-1 px-6 py-4 rounded-full border border-slate-200 focus:ring-2 focus:ring-primary focus:border-primary bg-white" placeholder="Email address" type="email"/>
+                            <button class="px-8 py-4 bg-slate-900 text-white rounded-full font-bold hover:bg-slate-800 transition-all whitespace-nowrap">Sign up</button>
+                        </div>
+                    </div>
+                </section>
+                <Footer />
+            </div>
+            );
+        };
+
+        // --- Main App Component ---
+
+        const App = () => {
+            const location = useLocation();
+
+            useEffect(() => {
+                window.scrollTo(0, 0);
+            }, [location]);
+
+            return (
+                <div className="min-h-screen">
+                    <Routes>
+                        <Route path="/" element={<HomePage />} />
+                        <Route path="/about" element={<AboutPage />} />
+                        <Route path="/resources" element={<ResourcesPage />} />
+                        <Route path="/career-tools" element={<CareerToolsPage />} />
+                        <Route path="/conference" element={<ConferencePage />} />
+                        <Route path="/donate" element={<DonatePage />} />
+                    </Routes>
+                </div>
+            );
+        };
+
+        const Root = () => (
+            <MemoryRouter>
+                <App />
+            </MemoryRouter>
+        );
+
+        const container = document.getElementById('root');
+        const root = createRoot(container);
+        root.render(<Root />);
+    </script>
+</body>
+</html>
